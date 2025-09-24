@@ -29,7 +29,7 @@
   "revealedClues": {
     "0-0": false,
     "0-1": false,
-    "0-2": false,
+    "0-2": true,
     "0-3": false,
     "0-4": true,
     "1-0": false,
@@ -44,7 +44,7 @@
     "2-4": false,
     "3-0": false,
     "3-1": false,
-    "3-2": false,
+    "3-2": true,
     "3-3": false,
     "3-4": false,
     "4-0": false,
@@ -56,6 +56,6 @@
     "5-1": false,
     "5-2": false,
     "5-3": false,
-    "5-4": false
+    "5-4": true
   }
 }

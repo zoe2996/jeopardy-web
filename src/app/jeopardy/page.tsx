@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import {
   playSound,
   preloadSounds,
@@ -35,6 +35,9 @@ export default function JeopardyPage() {
   const [isMuted, setIsMuted] = useState(false);
   const [initialTimerCompleted, setInitialTimerCompleted] = useState(false);
   const [timerProgress, setTimerProgress] = useState(0); // 0 to 100 for progress bar
+  
+  // Ref to store interval IDs for cleanup
+  const progressIntervalRef = useRef<number | null>(null);
   // Preload sounds when component mounts
   useEffect(() => {
     preloadSounds();
@@ -61,6 +64,12 @@ export default function JeopardyPage() {
 
     // Cancel any existing sequence first (this effectively resets it)
     cancelTimedSoundSequence();
+    
+    // Clean up any existing interval
+    if (progressIntervalRef.current !== null) {
+      clearInterval(progressIntervalRef.current);
+      progressIntervalRef.current = null;
+    }
 
     // Reset timer progress and start a new timer
     setTimerProgress(0);
@@ -70,13 +79,16 @@ export default function JeopardyPage() {
     const timerDuration = 5000; // 5 seconds
 
     // Update the timer progress every 50ms
-    const progressInterval = setInterval(() => {
+    progressIntervalRef.current = window.setInterval(() => {
       const elapsed = Date.now() - startTime;
       const progress = Math.min((elapsed / timerDuration) * 100, 100);
       setTimerProgress(progress);
 
       if (progress >= 100) {
-        clearInterval(progressInterval);
+        if (progressIntervalRef.current !== null) {
+          clearInterval(progressIntervalRef.current);
+          progressIntervalRef.current = null;
+        }
         setInitialTimerCompleted(true);
       }
     }, 50);
@@ -85,7 +97,10 @@ export default function JeopardyPage() {
     // adjust to 5000 to handle 2seconds of buzzer
     playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 5000, SOUNDS.BUZZER, () => {
       // Ensure the timer is completed when the sequence completes
-      clearInterval(progressInterval);
+      if (progressIntervalRef.current !== null) {
+        clearInterval(progressIntervalRef.current);
+        progressIntervalRef.current = null;
+      }
       setTimerProgress(100);
       setInitialTimerCompleted(true);
     });
@@ -180,7 +195,27 @@ export default function JeopardyPage() {
     loadGameState();
   }, []);
 
+  // Add cleanup effect for intervals and sound sequences
+  useEffect(() => {
+    return () => {
+      // Clean up any existing interval on unmount
+      if (progressIntervalRef.current !== null) {
+        clearInterval(progressIntervalRef.current);
+        progressIntervalRef.current = null;
+      }
+      
+      // Cancel any active sound sequence
+      cancelTimedSoundSequence();
+    };
+  }, []);
+
   function handleSelect(categoryIndex: number, clueIndex: number) {
+    // Clean up any existing interval
+    if (progressIntervalRef.current !== null) {
+      clearInterval(progressIntervalRef.current);
+      progressIntervalRef.current = null;
+    }
+    
     // Reset the initial timer completed state when selecting a new question
     setInitialTimerCompleted(false);
     setTimerProgress(0);
@@ -190,13 +225,16 @@ export default function JeopardyPage() {
     const timerDuration = 5000; // 5 seconds
 
     // Update the timer progress every 50ms
-    const progressInterval = setInterval(() => {
+    progressIntervalRef.current = window.setInterval(() => {
       const elapsed = Date.now() - startTime;
       const progress = Math.min((elapsed / timerDuration) * 100, 100);
       setTimerProgress(progress);
 
       if (progress >= 100) {
-        clearInterval(progressInterval);
+        if (progressIntervalRef.current !== null) {
+          clearInterval(progressIntervalRef.current);
+          progressIntervalRef.current = null;
+        }
         setInitialTimerCompleted(true);
       }
     }, 50);
@@ -204,7 +242,10 @@ export default function JeopardyPage() {
     // Play the timed sound sequence when selecting a question
     playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 5000, SOUNDS.BUZZER, () => {
       // Ensure the timer is completed when the sequence completes
-      clearInterval(progressInterval);
+      if (progressIntervalRef.current !== null) {
+        clearInterval(progressIntervalRef.current);
+        progressIntervalRef.current = null;
+      }
       setTimerProgress(100);
       setInitialTimerCompleted(true);
     });
@@ -220,6 +261,17 @@ export default function JeopardyPage() {
   function handleShowAnswer() {
     // Cancel any active timed sound sequence when answer is revealed
     cancelTimedSoundSequence();
+    
+    // Clean up any existing interval
+    if (progressIntervalRef.current !== null) {
+      clearInterval(progressIntervalRef.current);
+      progressIntervalRef.current = null;
+    }
+    
+    // Set timer progress to complete
+    setTimerProgress(100);
+    setInitialTimerCompleted(true);
+    
     playSound(SOUNDS.REVEAL_ANSWER);
     setState((prev) => ({ ...prev, showAnswer: true }));
   }
@@ -227,8 +279,16 @@ export default function JeopardyPage() {
   function handleCloseClue() {
     // Cancel any active timed sound sequence when modal is closed
     cancelTimedSoundSequence();
+    
+    // Clean up any existing interval
+    if (progressIntervalRef.current !== null) {
+      clearInterval(progressIntervalRef.current);
+      progressIntervalRef.current = null;
+    }
+    
     // Reset timer progress
     setTimerProgress(0);
+    setInitialTimerCompleted(false);
     setState((prev) => {
       if (!prev.selected) return prev;
       const { categoryIndex, clueIndex } = prev.selected;
