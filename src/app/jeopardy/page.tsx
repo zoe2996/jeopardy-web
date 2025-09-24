@@ -25,9 +25,12 @@ import {
 import JeopardyBoard from './JeopardyBoard';
 import ControlPanel from './ControlPanel';
 import Scoreboard from './Scoreboard';
+import ThemeSelector from './ThemeSelector';
 import type { Category, GameData, GameState, Team } from '@/types/game';
 import dataJson from '@/data/questions.json';
 import teamsJson from '@/data/teams.json';
+import styles from '@/styles/JeopardyPage.module.scss';
+import '@/styles/themes.css';
 
 export default function JeopardyPage() {
   // State to track if sound is playing, if it's muted, and if the initial timer has completed
@@ -35,6 +38,7 @@ export default function JeopardyPage() {
   const [isMuted, setIsMuted] = useState(false);
   const [initialTimerCompleted, setInitialTimerCompleted] = useState(false);
   const [timerProgress, setTimerProgress] = useState(0); // 0 to 100 for progress bar
+  const [currentTheme, setCurrentTheme] = useState('default');
   
   // Ref to store interval IDs for cleanup
   const progressIntervalRef = useRef<number | null>(null);
@@ -43,6 +47,12 @@ export default function JeopardyPage() {
     preloadSounds();
     // Try to play game board sound in a loop when the component mounts
   }, []);
+
+  // Function to handle theme change
+  const handleThemeChange = (theme: string) => {
+    setCurrentTheme(theme);
+    // Theme application is now handled in ThemeSelector component
+  };
 
   // Function to toggle sound on/off
   const handleToggleSound = () => {
@@ -385,137 +395,37 @@ export default function JeopardyPage() {
     : null;
 
   return (
-    <Box
-      style={{
-        background: 'linear-gradient(180deg, #000 0%, #000033 100%)',
-        minHeight: '100vh',
-        height: 'auto',
-        padding: '24px 16px 48px 16px' /* Added bottom padding */,
-        position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-    >
+    <Box className={styles.pageContainer}>
       {/* Background spotlight effects */}
-      <Box
-        style={{
-          position: 'fixed',
-          top: '-50%',
-          left: '0',
-          width: '100%',
-          height: '200%',
-          background:
-            'radial-gradient(ellipse at 50% 0%, rgba(0,12,233,0.2) 0%, rgba(0,0,0,0) 70%)',
-          zIndex: 0,
-          pointerEvents: 'none',
-        }}
-      />
-
-      <Box
-        style={{
-          position: 'absolute',
-          top: '0',
-          left: '0',
-          width: '100%',
-          height: '100%',
-          minHeight: '100vh',
-          background:
-            "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiPgo8cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDAwMDMzIj48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDVMNSAwWk02IDRMNCA2Wk0tMSAxTDEgLTFaIiBzdHJva2U9IiMwMDAwNjYiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPgo8L3N2Zz4=')",
-          backgroundAttachment: 'fixed',
-          opacity: 0.3,
-          zIndex: 0,
-          pointerEvents: 'none',
-        }}
-      />
+      <Box className={styles.spotlightEffect} />
+      <Box className={styles.gridPattern} />
 
       <Container
         size='xl'
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          minHeight: '100vh',
-          height: 'auto',
-          display: 'flex',
-          flexDirection: 'column',
-          flex: 1,
-        }}
+        className={styles.contentContainer}
       >
         <Stack gap='md' style={{ flex: 1 }}>
-          <Box
-            style={{
-              textAlign: 'center',
-              marginBottom: '24px',
-              background:
-                'linear-gradient(135deg, #000080 0%, #060CE9 50%, #000080 100%)',
-              padding: '20px 16px',
-              borderRadius: '12px',
-              boxShadow:
-                '0 0 30px rgba(255, 204, 0, 0.4), inset 0 0 20px rgba(0,0,0,0.5)',
-              border: '3px solid #FFCC00',
-              position: 'relative',
-            }}
-          >
+          <Box className={styles.header}>
             {/* Header shine effect */}
-            <Box
-              style={{
-                position: 'absolute',
-                top: '-50%',
-                left: '-50%',
-                width: '200%',
-                height: '200%',
-                background:
-                  'radial-gradient(ellipse at center, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%)',
-                transform: 'rotate(45deg)',
-                zIndex: 1,
-                pointerEvents: 'none',
-              }}
-            />
+            <Box className={styles.headerShine} />
 
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                position: 'relative',
-                zIndex: 2,
-              }}
-            >
+            <div className={styles.headerContent}>
               <Title
                 order={1}
                 ta='center'
-                c='#FFCC00'
-                style={{
-                  fontSize: '3.5rem',
-                  fontFamily:
-                    "'ITC Korinna', 'Impact', 'Times New Roman', serif",
-                  fontWeight: 800,
-                  textTransform: 'uppercase',
-                  letterSpacing: '3px',
-                  textShadow:
-                    '3px 3px 5px rgba(0,0,0,0.8), 0 0 15px rgba(255,204,0,0.5)',
-                  marginBottom: '10px',
-                }}
+                className={styles.title}
               >
                 Jeopardy!
               </Title>
-
-              {/* Sound activation button */}
             </div>
           </Box>
+          
+          {/* Theme Selector */}
+          {/* <ThemeSelector onThemeChange={handleThemeChange} initialTheme={currentTheme} /> */}
+          
           <Button
             onClick={handleToggleSound}
-            style={{
-              background: 'linear-gradient(to bottom, #FFCC00, #E6B800)',
-              color: '#000080',
-              fontWeight: 'bold',
-              padding: '8px 16px',
-              boxShadow:
-                '0 0 15px rgba(255,204,0,0.5), inset 0 0 8px rgba(255,255,255,0.3)',
-              border: '2px solid #E6B800',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-            }}
+            className={styles.soundButton}
           >
             {!isSoundPlaying
               ? '🔇 Play Game Music'
@@ -530,15 +440,7 @@ export default function JeopardyPage() {
               order={{ base: 2, md: 1 }}
               style={{ display: 'flex', flexDirection: 'column' }}
             >
-              <Paper
-                style={{
-                  background: '#000080',
-                  padding: '16px',
-                  borderRadius: '8px',
-                  border: '2px solid #FFCC00',
-                  height: '100%',
-                }}
-              >
+              <Paper className={styles.controlPanel}>
                 <ControlPanel
                   teams={state.teams}
                   onAdjustScore={handleAdjustScore}
@@ -570,15 +472,7 @@ export default function JeopardyPage() {
           </Grid>
 
           {/* Scoreboard positioned at bottom horizontally */}
-          <Paper
-            style={{
-              background: '#000080',
-              padding: '16px',
-              borderRadius: '8px',
-              border: '2px solid #FFCC00',
-              marginTop: '16px',
-            }}
-          >
+          <Paper className={styles.scoreboardPanel}>
             <Scoreboard teams={state.teams} />
           </Paper>
         </Stack>
@@ -590,85 +484,24 @@ export default function JeopardyPage() {
           centered
           withCloseButton={false}
           scrollAreaComponent={Box}
-          styles={{
-            content: {
-              background: '#060CE9',
-              border: '4px solid #FFCC00',
-              borderRadius: '10px',
-              boxShadow:
-                '0 0 40px rgba(255,204,0,0.5), inset 0 0 30px rgba(0,0,0,0.4)',
-              position: 'relative',
-              overflow: 'hidden',
-              maxHeight: '90vh',
-              display: 'flex',
-              flexDirection: 'column',
-            },
-            overlay: {
-              backdropFilter: 'blur(4px)',
-              background: 'rgba(0,0,0,0.8)',
-            },
-            body: {
-              padding: 0,
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              overflow: 'hidden',
-            },
+          classNames={{
+            content: styles.modal,
+            overlay: 'bg-black/80 backdrop-blur-sm',
+            body: 'p-0 flex-1 flex flex-col overflow-hidden',
           }}
         >
           {/* Modal background effects */}
-          <Box
-            style={{
-              position: 'absolute',
-              top: '0',
-              left: '0',
-              width: '100%',
-              height: '100%',
-              background:
-                'radial-gradient(circle at center, rgba(0,12,233,0.7) 0%, rgba(0,0,50,1) 100%)',
-              zIndex: 0,
-            }}
-          />
+          <Box className={styles.modalBackground} />
 
           {/* Light beam effect */}
-          <Box
-            style={{
-              position: 'absolute',
-              top: '-100%',
-              left: '50%',
-              transform: 'translateX(-50%) rotate(45deg)',
-              width: '200%',
-              height: '300%',
-              background:
-                'linear-gradient(transparent, rgba(255,255,255,0.1), transparent)',
-              zIndex: 1,
-              animation: 'lightBeam 5s infinite linear',
-            }}
-          />
+          <Box className={styles.lightBeam} />
 
-          <Stack
-            p='xl'
-            style={{
-              position: 'relative',
-              zIndex: 2,
-              flex: 1,
-              overflow: 'hidden',
-            }}
-          >
+          <Stack className={styles.modalContent}>
             {selectedClue && (
               <>
                 <Title
                   order={3}
-                  ta='center'
-                  c='#FFCC00'
-                  style={{
-                    marginBottom: '20px',
-                    fontSize: '2.5rem',
-                    fontFamily:
-                      "'Swiss911', 'Impact', 'Arial Narrow', sans-serif",
-                    textShadow:
-                      '3px 3px 5px rgba(0,0,0,0.8), 0 0 15px rgba(255,204,0,0.5)',
-                  }}
+                  className={styles.valueTitle}
                 >
                   {selectedClue.value}
                 </Title>
@@ -676,17 +509,7 @@ export default function JeopardyPage() {
                 {state.showQuestion && (
                   <Title
                     order={2}
-                    ta='center'
-                    c='white'
-                    style={{
-                      fontFamily: "'ITC Korinna', 'Times New Roman', serif",
-                      lineHeight: 1.5,
-                      fontSize: '2rem',
-                      padding: '20px',
-                      textShadow: '2px 2px 3px rgba(0,0,0,0.8)',
-                      maxHeight: '50vh',
-                      overflowY: 'auto',
-                    }}
+                    className={styles.questionText}
                   >
                     {selectedClue.question}
                   </Title>
@@ -696,57 +519,18 @@ export default function JeopardyPage() {
                   <Flex direction='column' gap='md'>
                     {/* Timer progress bar */}
                     {!initialTimerCompleted && (
-                      <Box
-                        style={{
-                          width: '100%',
-                          height: '8px',
-                          background: 'rgba(105,105,105,0.3)',
-                          borderRadius: '4px',
-                          marginBottom: '15px',
-                          position: 'relative',
-                          overflow: 'hidden',
-                        }}
-                      >
-                        <Box
-                          style={{
-                            position: 'absolute',
-                            left: 0,
-                            top: 0,
-                            height: '100%',
-                            width: `${timerProgress}%`,
-                            background:
-                              'linear-gradient(to right, #FFCC00, #FF4500)',
-                            borderRadius: '4px',
-                            transition: 'width 0.05s linear',
-                          }}
+                      <Box className={styles.timerContainer}>
+                        <Box 
+                          className={styles.timerProgress}
+                          style={{ width: `${timerProgress}%` }}
                         />
                       </Box>
                     )}
-                    <Box
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'center',
-                        gap: '20px',
-                        marginTop: '20px',
-                        width: '100%',
-                      }}
-                    >
+                    <Box className={styles.buttonContainer}>
                       <Button
                         onClick={handleShowAnswer}
                         size='lg'
-                        style={{
-                          background:
-                            'linear-gradient(to bottom, #FFCC00, #E6B800)',
-                          color: '#000080',
-                          fontWeight: 'bold',
-                          fontSize: '1.2rem',
-                          padding: '12px 24px',
-                          boxShadow:
-                            '0 0 15px rgba(255,204,0,0.5), inset 0 0 8px rgba(255,255,255,0.3)',
-                          border: '2px solid #E6B800',
-                          transition: 'all 0.2s ease',
-                        }}
-                        className='reveal-button'
+                        className={styles.revealButton}
                       >
                         Reveal Answer
                       </Button>
@@ -756,24 +540,7 @@ export default function JeopardyPage() {
                         onClick={handleSteal}
                         size='lg'
                         disabled={!initialTimerCompleted}
-                        style={{
-                          background: initialTimerCompleted
-                            ? 'linear-gradient(to bottom, #FF4500, #B22222)'
-                            : 'linear-gradient(to bottom, #A9A9A9, #696969)',
-                          color: 'white',
-                          fontWeight: 'bold',
-                          fontSize: '1.2rem',
-                          padding: '12px 24px',
-                          boxShadow: initialTimerCompleted
-                            ? '0 0 15px rgba(255,69,0,0.5), inset 0 0 8px rgba(255,255,255,0.3)'
-                            : '0 0 5px rgba(105,105,105,0.5), inset 0 0 5px rgba(169,169,169,0.3)',
-                          border: initialTimerCompleted
-                            ? '2px solid #B22222'
-                            : '2px solid #696969',
-                          transition: 'all 0.3s ease',
-                          opacity: initialTimerCompleted ? 1 : 0.7,
-                        }}
-                        className='steal-button'
+                        className={`${styles.stealButton} ${initialTimerCompleted ? styles.active : styles.disabled}`}
                         title={
                           initialTimerCompleted
                             ? 'Restart the timer for a steal attempt'
@@ -787,37 +554,13 @@ export default function JeopardyPage() {
                 )}
 
                 {state.showAnswer && (
-                  <Box
-                    style={{
-                      padding: '20px',
-                      marginBottom: '20px',
-                      borderTop: '2px solid rgba(255,255,255,0.2)',
-                    }}
-                  >
-                    <Text
-                      ta='center'
-                      c='white'
-                      style={{
-                        fontSize: '1.2rem',
-                        marginBottom: '10px',
-                        opacity: 0.8,
-                      }}
-                    >
+                  <Box className={styles.answerContainer}>
+                    <Text className={styles.answerLabel}>
                       Answer:
                     </Text>
                     <Title
                       order={2}
-                      ta='center'
-                      c='#FFCC00'
-                      style={{
-                        fontFamily: "'ITC Korinna', 'Times New Roman', serif",
-                        lineHeight: 1.5,
-                        fontSize: '2.2rem',
-                        textShadow:
-                          '2px 2px 3px rgba(0,0,0,0.8), 0 0 15px rgba(255,204,0,0.3)',
-                        maxHeight: '50vh',
-                        overflowY: 'auto',
-                      }}
+                      className={styles.answerText}
                     >
                       {selectedClue.answer}
                     </Title>
@@ -826,57 +569,6 @@ export default function JeopardyPage() {
               </>
             )}
           </Stack>
-
-          <style jsx global>{`
-            .reveal-button:hover {
-              transform: scale(1.05);
-              box-shadow: 0 0 20px rgba(255, 204, 0, 0.7),
-                inset 0 0 10px rgba(255, 255, 255, 0.5);
-            }
-
-            .steal-button:not([disabled]):hover {
-              transform: scale(1.05);
-              box-shadow: 0 0 20px rgba(255, 69, 0, 0.7),
-                inset 0 0 10px rgba(255, 255, 255, 0.5);
-            }
-
-            .steal-button[disabled] {
-              cursor: not-allowed;
-            }
-
-            .steal-button[disabled]:hover {
-              /* No transform effect when disabled */
-              transform: none;
-              /* Subtle pulsing effect to indicate waiting */
-              animation: pulse 2s infinite;
-            }
-          `}</style>
-
-          <style jsx global>{`
-            @keyframes lightBeam {
-              0% {
-                transform: translateX(-50%) rotate(45deg) translateY(0);
-              }
-              100% {
-                transform: translateX(-50%) rotate(45deg) translateY(100%);
-              }
-            }
-
-            @keyframes pulse {
-              0% {
-                opacity: 0.7;
-                box-shadow: 0 0 5px rgba(105, 105, 105, 0.5);
-              }
-              50% {
-                opacity: 0.8;
-                box-shadow: 0 0 8px rgba(105, 105, 105, 0.7);
-              }
-              100% {
-                opacity: 0.7;
-                box-shadow: 0 0 5px rgba(105, 105, 105, 0.5);
-              }
-            }
-          `}</style>
         </Modal>
       </Container>
     </Box>

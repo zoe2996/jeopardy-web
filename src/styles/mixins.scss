@@ -1,0 +1,227 @@
+@forward 'variables';
+
+// Background Effects
+@mixin spotlight-effect {
+  position: fixed;
+  top: -50%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0,12,233,0.2) 0%, rgba(0,0,0,0) 70%);
+  z-index: var(--z-index-background, 0);
+  pointer-events: none;
+}
+
+@mixin grid-pattern-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiPgo8cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjMDAwMDMzIj48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDVMNSAwWk02IDRMNCA2Wk0tMSAxTDEgLTFaIiBzdHJva2U9IiMwMDAwNjYiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPgo8L3N2Zz4=');
+  background-attachment: fixed;
+  opacity: 0.3;
+  z-index: var(--z-index-background, 0);
+  pointer-events: none;
+}
+
+@mixin shine-effect {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%);
+  border-radius: 4px;
+  z-index: var(--z-index-content, 1);
+}
+
+@mixin glow-border-effect {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, rgba(255,204,0,0.3), rgba(255,255,255,0.3));
+  border-radius: 8px;
+  z-index: var(--z-index-background, 0);
+  filter: blur(2px);
+}
+
+@mixin header-shine-effect {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+  transform: rotate(45deg);
+  z-index: var(--z-index-content, 1);
+  pointer-events: none;
+}
+
+@mixin light-beam-effect {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 200%;
+  height: 300%;
+  background: linear-gradient(transparent, rgba(255,255,255,0.1), transparent);
+  z-index: var(--z-index-content, 1);
+  animation: lightBeam 5s infinite linear;
+}
+
+@mixin pulsing-glow-effect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,204,0,0.2) 0%, rgba(255,204,0,0) 70%);
+  animation: pulse 2s infinite ease-in-out;
+  z-index: var(--z-index-content, 1);
+  pointer-events: none;
+}
+
+// Button Styles
+@mixin gold-button {
+  background: linear-gradient(to bottom, var(--jeopardy-gold, #FFCC00), var(--jeopardy-gold-dark, #E6B800));
+  color: var(--jeopardy-dark-blue, #000080);
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(255,204,0,0.5), inset 0 0 8px rgba(255,255,255,0.3);
+  border: 2px solid var(--jeopardy-gold-dark, #E6B800);
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+}
+
+@mixin red-button {
+  background: linear-gradient(to bottom, var(--jeopardy-red, #FF4500), var(--jeopardy-red-dark, #B22222));
+  color: var(--jeopardy-white, #FFFFFF);
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(255,69,0,0.5), inset 0 0 8px rgba(255,255,255,0.3);
+  border: 2px solid var(--jeopardy-red-dark, #B22222);
+  transition: all 0.3s ease;
+  
+  &:hover:not([disabled]) {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+  
+  &[disabled] {
+    cursor: not-allowed;
+    transform: none;
+    animation: pulse 2s infinite;
+  }
+}
+
+@mixin gray-button {
+  background: linear-gradient(to bottom, var(--jeopardy-gray, #A9A9A9), var(--jeopardy-gray-dark, #696969));
+  color: var(--jeopardy-white, #FFFFFF);
+  font-weight: bold;
+  box-shadow: 0 0 5px rgba(105,105,105,0.5), inset 0 0 5px rgba(169,169,169,0.3);
+  border: 2px solid var(--jeopardy-gray-dark, #696969);
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+// Text Styles
+@mixin title-text {
+  font-family: "'ITC Korinna', 'Times New Roman', serif";
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 3px 3px 5px rgba(0,0,0,0.8), 0 0 15px rgba(255,204,0,0.5);
+  color: var(--jeopardy-gold, #FFCC00);
+}
+
+@mixin value-text {
+  font-family: "'Swiss911', 'Impact', 'Arial Narrow', sans-serif";
+  letter-spacing: 1px;
+  font-weight: 800;
+  text-shadow: 2px 2px 2px rgba(0,0,0,0.5), 0 0 10px rgba(255,204,0,0.5);
+  color: var(--jeopardy-gold, #FFCC00);
+}
+
+@mixin category-text {
+  font-family: "'ITC Korinna', 'Times New Roman', serif";
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 2px 2px 2px rgba(0,0,0,0.8), 0 0 10px rgba(255,204,0,0.3);
+  color: var(--jeopardy-gold, #FFCC00);
+}
+
+// Container Styles
+@mixin board-container {
+  background: linear-gradient(180deg, var(--jeopardy-black, #000000) 0%, var(--jeopardy-dark-bg, #000033) 100%);
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(0, 0, 100, 0.5);
+  border: 3px solid var(--jeopardy-dark-blue, #000080);
+  position: relative;
+  overflow: hidden;
+}
+
+@mixin header-container {
+  background: linear-gradient(135deg, var(--jeopardy-dark-blue, #000080) 0%, var(--jeopardy-blue, #060CE9) 50%, var(--jeopardy-dark-blue, #000080) 100%);
+  padding: 16px 16px;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(255, 204, 0, 0.4), inset 0 0 20px rgba(0,0,0,0.5);
+  border: 3px solid var(--jeopardy-gold, #FFCC00);
+  position: relative;
+}
+
+@mixin modal-container {
+  background: var(--jeopardy-blue, #060CE9);
+  border: 4px solid var(--jeopardy-gold, #FFCC00);
+  border-radius: 10px;
+  box-shadow: 0 0 40px rgba(255,204,0,0.5), inset 0 0 30px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+@mixin control-panel-container {
+  background: linear-gradient(135deg, rgba(0,0,60,0.7) 0%, rgba(0,0,0,0.8) 100%);
+  padding: 16px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.2);
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+// Animation Keyframes
+@keyframes pulse {
+  0% { opacity: 0.2; }
+  50% { opacity: 0.5; }
+  100% { opacity: 0.2; }
+}
+
+@keyframes lightBeam {
+  0% {
+    transform: translateX(-50%) rotate(45deg) translateY(0);
+  }
+  100% {
+    transform: translateX(-50%) rotate(45deg) translateY(100%);
+  }
+}
+
+// Timer Progress Bar
+@mixin timer-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(105,105,105,0.3);
+  border-radius: 4px;
+  margin-bottom: 15px;
+  position: relative;
+  overflow: hidden;
+  
+  .progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: linear-gradient(to right, var(--jeopardy-gold, #FFCC00), var(--jeopardy-red, #FF4500));
+    border-radius: 4px;
+    transition: width 0.05s linear;
+  }
+}

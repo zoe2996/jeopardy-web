@@ -1,0 +1,170 @@
+@use 'variables' as *;
+@use 'mixins' as mix;
+
+.controlPanelContainer {
+  .controlPanelTitle {
+    text-align: center;
+    text-transform: uppercase;
+    font-family: "'ITC Korinna', 'Times New Roman', serif";
+    border-bottom: 3px solid var(--jeopardy-gold, #FFCC00);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.8);
+    letter-spacing: 1px;
+    font-size: 1.5rem;
+    color: var(--jeopardy-gold, #FFCC00);
+  }
+  
+  .controlPanelBox {
+    @include mix.control-panel-container;
+    
+    .panelShine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .panelContent {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .sectionTitle {
+      color: var(--jeopardy-gold, #FFCC00);
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.8);
+      font-size: 1rem;
+    }
+    
+    .pointsButtonGroup {
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    
+    .pointsButton {
+      background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+      color: var(--jeopardy-gold, #FFCC00);
+      font-weight: bold;
+      box-shadow: 0 0 5px rgba(255,204,0,0.2);
+      border: 1px solid rgba(255,204,0,0.5);
+      transition: all 0.2s ease;
+      padding: 8px 0;
+      min-width: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      &.active {
+        background: linear-gradient(to bottom, var(--jeopardy-gold, #FFCC00), var(--jeopardy-gold-dark, #E6B800));
+        color: var(--jeopardy-dark-blue, #000080);
+        box-shadow: 0 0 15px rgba(255,204,0,0.5), inset 0 0 8px rgba(255,255,255,0.3);
+        border: 1px solid var(--jeopardy-gold-dark, #E6B800);
+      }
+      
+      &:hover {
+        background: rgba(255, 204, 0, 0.1);
+        box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+      }
+    }
+    
+    .pointsInput {
+      margin-bottom: 16px;
+      
+      :global(.mantine-NumberInput-label) {
+        color: var(--jeopardy-gold, #FFCC00);
+        margin-bottom: 4px;
+        font-weight: 600;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.8);
+      }
+      
+      :global(.mantine-NumberInput-input) {
+        background: rgba(0,0,0,0.6);
+        border-color: var(--jeopardy-gold, #FFCC00);
+        color: var(--jeopardy-white, #FFFFFF);
+        font-weight: 500;
+        box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+        font-size: 1.2rem;
+      }
+    }
+    
+    .teamSelectionBox {
+      background: rgba(0,0,0,0.3);
+      padding: 8px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      
+      :global(.mantine-Select-label) {
+        color: var(--jeopardy-gold, #FFCC00);
+        margin-bottom: 4px;
+        font-weight: 600;
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.8);
+      }
+      
+      :global(.mantine-Select-input) {
+        background: rgba(0,0,0,0.6);
+        border-color: var(--jeopardy-gold, #FFCC00);
+        color: var(--jeopardy-white, #FFFFFF);
+        font-weight: 500;
+        box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+        font-size: 1.2rem;
+      }
+      
+      :global(.mantine-Select-dropdown) {
+        background: rgba(0,0,20,0.9);
+        border-color: var(--jeopardy-gold, #FFCC00);
+        box-shadow: 0 0 15px rgba(255,204,0,0.3);
+      }
+      
+      :global(.mantine-Select-option) {
+        color: var(--jeopardy-gold, #FFCC00);
+        
+        &[data-selected] {
+          background: linear-gradient(to bottom, var(--jeopardy-gold, #FFCC00), var(--jeopardy-gold-dark, #E6B800));
+          color: var(--jeopardy-dark-blue, #000080);
+          font-weight: bold;
+        }
+        
+        &[data-hovered] {
+          background: rgba(255,204,0,0.2);
+        }
+      }
+    }
+    
+    .addPointsButton {
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 8px 16px;
+      @include mix.gold-button;
+      
+      &.success {
+        background: linear-gradient(to bottom, #00AA00, #008800);
+      }
+      
+      &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+.gameButton {
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.6), inset 0 0 8px rgba(255, 255, 255, 0.4);
+  }
+}
+
+.controlButtonActive {
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(6, 12, 233, 0.6), inset 0 0 8px rgba(255, 255, 255, 0.3);
+  }
+}

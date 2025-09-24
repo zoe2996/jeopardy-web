@@ -1,0 +1,108 @@
+@use 'variables' as *;
+@use 'mixins' as mix;
+
+.boardContainer {
+  @include mix.board-container;
+  
+  .backgroundLight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 0%, rgba(0,12,233,0.3) 0%, rgba(0,0,0,0) 70%);
+    z-index: 0;
+  }
+}
+
+.categoryCard {
+  background: var(--jeopardy-dark-bg, #000033);
+  border-color: var(--jeopardy-white, #FFFFFF);
+  border-width: 3px;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  box-shadow: 0 0 15px rgba(0,0,80,0.7), inset 0 0 10px rgba(0,0,0,0.5);
+  position: relative;
+  
+  .categoryShine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%);
+    z-index: 1;
+  }
+  
+  .categoryText {
+    @include mix.category-text;
+    font-size: 1.2rem;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+}
+
+.clueTile {
+  position: relative;
+  height: 100%;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: scale(1);
+  border-radius: 4px;
+  border-width: 3px;
+  
+  &.active {
+    background: var(--jeopardy-blue, #060CE9);
+    border-color: var(--jeopardy-white, #FFFFFF);
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    
+    &:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+    
+    .clueShine {
+      @include mix.shine-effect;
+    }
+    
+    .glowBorder {
+      @include mix.glow-border-effect;
+    }
+    
+    .valueText {
+      @include mix.value-text;
+      font-size: 2.5rem;
+      opacity: 1;
+      z-index: 2;
+      position: relative;
+    }
+  }
+  
+  &.disabled {
+    background: var(--jeopardy-dark-blue, #000080);
+    border-color: var(--jeopardy-white, #FFFFFF);
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+    
+    .valueText {
+      color: #444;
+      font-family: "'Swiss911', 'Impact', 'Arial Narrow', sans-serif";
+      font-weight: 800;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+      text-shadow: none;
+      opacity: 0.4;
+      z-index: 2;
+      position: relative;
+    }
+  }
+}

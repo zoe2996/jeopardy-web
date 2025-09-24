@@ -1,0 +1,20 @@
+// Theme Loader
+// Import this file and set the $theme variable before importing variables.scss
+
+// Default theme if none specified
+$theme: 'default' !default;
+
+// Import the appropriate theme
+@if $theme == 'default' {
+  @import 'themes/default';
+} @else if $theme == 'dark' {
+  @import 'themes/dark';
+} @else if $theme == 'light' {
+  @import 'themes/light';
+} @else if $theme == 'classic' {
+  @import 'themes/classic';
+} @else if $theme == 'modern' {
+  @import 'themes/modern';
+} @else {
+  @import 'themes/default';
+}

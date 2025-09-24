@@ -1,50 +1,97 @@
-Jeopardy-style game built with Next.js (App Router), TypeScript, and Mantine.
+# Jeopardy Web App
 
-## Getting Started
+A web-based Jeopardy game board application built with Next.js, TypeScript, and SCSS.
 
-1) Install dependencies
+## Features
+
+- Interactive Jeopardy game board
+- Team scorekeeping
+- Sound effects
+- Timer for questions
+- Multiple theme options
+- Game state saving
+- Responsive design
+
+## Styling
+
+The application uses SCSS for styling with a modular and configurable approach:
+
+### Theme System
+
+The app includes multiple themes that can be selected by the user:
+
+- **Default**: Classic Jeopardy blue and gold
+- **Dark**: Darker version of the Jeopardy theme
+- **Light**: Brighter version with lighter backgrounds
+- **Classic**: 80s/90s Jeopardy look
+- **Modern**: Contemporary design with modern color palette
+
+### SCSS Structure
+
+- `src/styles/variables.scss`: Contains all configurable variables
+- `src/styles/mixins.scss`: Reusable style mixins
+- `src/styles/themes/`: Theme-specific color variables
+- `src/styles/theme-loader.scss`: Theme loading mechanism
+- Component-specific module files (e.g., `JeopardyBoard.module.scss`)
+
+### Customizing Themes
+
+To add a new theme:
+
+1. Create a new theme file in `src/styles/themes/` (e.g., `mytheme.scss`)
+2. Define the color variables in your theme file
+3. Add your theme to the theme selector in `theme-loader.scss`
+4. Update the ThemeSelector component to include your new theme option
+
+## Development
+
+### Prerequisites
+
+- Node.js (v18.16.1 or higher)
+- npm (v9.7.2 or higher)
+
+### Installation
+
 ```bash
-cd webapp
+# Clone the repository
+git clone <repository-url>
+
+# Navigate to the project directory
+cd jeopardy-web
+
+# Install dependencies
 npm install
 ```
 
-2) Run the dev server
+### Running the Development Server
+
 ```bash
 npm run dev
 ```
 
-3) Open `http://localhost:3000` and click "Enter Jeopardy Game".
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
 
-## Editing Questions
+### Building for Production
 
-All categories and clues live in `src/data/questions.json` in this format:
-
-```json
-{
-  "round": "Jeopardy",
-  "categories": [
-    {
-      "title": "Science",
-      "clues": [
-        { "value": 200, "question": "...", "answer": "..." }
-      ]
-    }
-  ]
-}
+```bash
+npm run build
 ```
 
-- Exactly 6 categories are displayed by default; you can add or rename them.
-- Each category supports 5 clues with values like 200, 400, 600, 800, 1000.
+## Project Structure
 
-## Gameplay Controls
-
-- Board tiles open a modal showing the clue value and question.
-- Control panel (right side) lets you:
-  - Add teams
-  - Adjust scores by a delta amount
-  - Show Answer, then Close Clue to mark it used
-- State persists in session storage until the tab is closed.
-
-## Styling
-
-Mantine is initialized in `src/app/layout.tsx` with a dark color scheme and Jeopardy-like colors on the board.
+```
+jeopardy-web/
+├── public/
+│   └── sounds/          # Game sound effects
+├── src/
+│   ├── app/             # Next.js app directory
+│   │   └── jeopardy/    # Jeopardy game components
+│   ├── data/            # JSON data files
+│   ├── styles/          # SCSS styles
+│   │   ├── themes/      # Theme configurations
+│   │   ├── variables.scss
+│   │   └── mixins.scss
+│   ├── types/           # TypeScript type definitions
+│   └── utils/           # Utility functions
+└── package.json
+```

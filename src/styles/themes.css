@@ -1,0 +1,74 @@
+/* Default Theme */
+:root {
+  --jeopardy-blue: #060CE9;
+  --jeopardy-dark-blue: #000080;
+  --jeopardy-black: #000000;
+  --jeopardy-dark-bg: #000033;
+  --jeopardy-gold: #FFCC00;
+  --jeopardy-gold-dark: #E6B800;
+  --jeopardy-white: #FFFFFF;
+  --jeopardy-red: #FF4500;
+  --jeopardy-red-dark: #B22222;
+  --jeopardy-gray: #A9A9A9;
+  --jeopardy-gray-dark: #696969;
+}
+
+/* Dark Theme */
+.theme-dark {
+  --jeopardy-blue: #050A99;
+  --jeopardy-dark-blue: #000050;
+  --jeopardy-black: #000000;
+  --jeopardy-dark-bg: #000022;
+  --jeopardy-gold: #D9AF00;
+  --jeopardy-gold-dark: #B89200;
+  --jeopardy-white: #E0E0E0;
+  --jeopardy-red: #CC3700;
+  --jeopardy-red-dark: #8A1A1A;
+  --jeopardy-gray: #808080;
+  --jeopardy-gray-dark: #505050;
+}
+
+/* Light Theme */
+.theme-light {
+  --jeopardy-blue: #2E3EFF;
+  --jeopardy-dark-blue: #0000B0;
+  --jeopardy-black: #1A1A1A;
+  --jeopardy-dark-bg: #E6E6FF;
+  --jeopardy-gold: #FFD633;
+  --jeopardy-gold-dark: #FFCC33;
+  --jeopardy-white: #FFFFFF;
+  --jeopardy-red: #FF6633;
+  --jeopardy-red-dark: #D93333;
+  --jeopardy-gray: #C0C0C0;
+  --jeopardy-gray-dark: #A0A0A0;
+}
+
+/* Classic Theme */
+.theme-classic {
+  --jeopardy-blue: #0000CC;
+  --jeopardy-dark-blue: #000066;
+  --jeopardy-black: #000000;
+  --jeopardy-dark-bg: #000033;
+  --jeopardy-gold: #FFCC00;
+  --jeopardy-gold-dark: #CCAA00;
+  --jeopardy-white: #FFFFFF;
+  --jeopardy-red: #CC0000;
+  --jeopardy-red-dark: #990000;
+  --jeopardy-gray: #999999;
+  --jeopardy-gray-dark: #666666;
+}
+
+/* Modern Theme */
+.theme-modern {
+  --jeopardy-blue: #3F51B5;
+  --jeopardy-dark-blue: #303F9F;
+  --jeopardy-black: #212121;
+  --jeopardy-dark-bg: #1A237E;
+  --jeopardy-gold: #FFC107;
+  --jeopardy-gold-dark: #FFA000;
+  --jeopardy-white: #FFFFFF;
+  --jeopardy-red: #F44336;
+  --jeopardy-red-dark: #D32F2F;
+  --jeopardy-gray: #9E9E9E;
+  --jeopardy-gray-dark: #616161;
+}

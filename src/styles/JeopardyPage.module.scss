@@ -1,0 +1,222 @@
+@use 'variables' as *;
+@use 'mixins' as mix;
+
+.pageContainer {
+  background: linear-gradient(180deg, var(--jeopardy-black, #000000) 0%, var(--jeopardy-dark-bg, #000033) 100%);
+  min-height: 100vh;
+  height: auto;
+  padding: 16px 16px 48px 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  
+  .spotlightEffect {
+    @include mix.spotlight-effect;
+  }
+  
+  .gridPattern {
+    @include mix.grid-pattern-effect;
+  }
+  
+  .contentContainer {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  
+  .header {
+    @include mix.header-container;
+    margin-bottom: 16px;
+    
+    .headerShine {
+      @include mix.header-shine-effect;
+    }
+    
+    .headerContent {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .title {
+      @include mix.title-text;
+      font-size: 3.5rem;
+      margin-bottom: 8px;
+    }
+  }
+  
+  .soundButton {
+    @include mix.gold-button;
+    margin-bottom: 16px;
+    padding: 8px 16px;
+  }
+  
+  .controlPanel {
+    background: var(--jeopardy-dark-blue, #000080);
+    padding: 16px;
+    border-radius: 8px;
+    border: 2px solid var(--jeopardy-gold, #FFCC00);
+    height: 100%;
+  }
+  
+  .scoreboardPanel {
+    background: var(--jeopardy-dark-blue, #000080);
+    padding: 16px;
+    border-radius: 8px;
+    border: 2px solid var(--jeopardy-gold, #FFCC00);
+    margin-top: 16px;
+  }
+}
+
+.modal {
+  @include mix.modal-container;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  
+  .modalBackground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0,12,233,0.7) 0%, rgba(0,0,50,1) 100%);
+    z-index: 0;
+  }
+  
+  .lightBeam {
+    @include mix.light-beam-effect;
+  }
+  
+  .modalContent {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    overflow: hidden;
+    padding: 32px;
+  }
+  
+  .valueTitle {
+    margin-bottom: 16px;
+    font-size: 2.5rem;
+    font-family: "'Swiss911', 'Impact', 'Arial Narrow', sans-serif";
+    text-shadow: 3px 3px 5px rgba(0,0,0,0.8), 0 0 15px rgba(255,204,0,0.5);
+    color: var(--jeopardy-gold, #FFCC00);
+    text-align: center;
+  }
+  
+  .questionText {
+    font-family: "'ITC Korinna', 'Times New Roman', serif";
+    line-height: 1.5;
+    font-size: 2rem;
+    padding: 16px;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.8);
+    max-height: 50vh;
+    overflow-y: auto;
+    color: var(--jeopardy-white, #FFFFFF);
+    text-align: center;
+  }
+  
+  .timerContainer {
+    width: 100%;
+    height: 8px;
+    background: rgba(105,105,105,0.3);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    
+    .timerProgress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: linear-gradient(to right, var(--jeopardy-gold, #FFCC00), var(--jeopardy-red, #FF4500));
+      border-radius: 4px;
+      transition: width 0.05s linear;
+    }
+  }
+  
+  .buttonContainer {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    width: 100%;
+  }
+  
+  .revealButton {
+    @include mix.gold-button;
+    font-size: 1.2rem;
+    padding: 8px 16px;
+  }
+  
+  .stealButton {
+    &.active {
+      @include mix.red-button;
+      font-size: 1.2rem;
+      padding: 8px 16px;
+    }
+    
+    &.disabled {
+      @include mix.gray-button;
+      font-size: 1.2rem;
+      padding: 8px 16px;
+    }
+  }
+  
+  .answerContainer {
+    padding: 16px;
+    margin-bottom: 16px;
+    border-top: 2px solid rgba(255,255,255,0.2);
+    
+    .answerLabel {
+      text-align: center;
+      color: var(--jeopardy-white, #FFFFFF);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      opacity: 0.8;
+    }
+    
+    .answerText {
+      font-family: "'ITC Korinna', 'Times New Roman', serif";
+      line-height: 1.5;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 3px rgba(0,0,0,0.8), 0 0 15px rgba(255,204,0,0.3);
+      max-height: 50vh;
+      overflow-y: auto;
+      color: var(--jeopardy-gold, #FFCC00);
+      text-align: center;
+    }
+  }
+}
+
+@keyframes lightBeam {
+  0% {
+    transform: translateX(-50%) rotate(45deg) translateY(0);
+  }
+  100% {
+    transform: translateX(-50%) rotate(45deg) translateY(100%);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.7;
+    box-shadow: 0 0 5px rgba(105, 105, 105, 0.5);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 8px rgba(105, 105, 105, 0.7);
+  }
+  100% {
+    opacity: 0.7;
+    box-shadow: 0 0 5px rgba(105, 105, 105, 0.5);
+  }
+}

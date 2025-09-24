@@ -1,0 +1,95 @@
+// Set theme (can be overridden before import)
+$theme: 'default' !default;
+
+// Import theme colors directly
+@use 'sass:map';
+
+// Define default theme colors
+$jeopardy-blue: #060CE9;
+$jeopardy-dark-blue: #000080;
+$jeopardy-black: #000000;
+$jeopardy-dark-bg: #000033;
+$jeopardy-gold: #FFCC00;
+$jeopardy-gold-dark: #E6B800;
+$jeopardy-white: #FFFFFF;
+$jeopardy-red: #FF4500;
+$jeopardy-red-dark: #B22222;
+$jeopardy-gray: #A9A9A9;
+$jeopardy-gray-dark: #696969;
+
+// Theme-specific colors can be added through JavaScript in the future
+// For now, we'll use the default theme colors
+
+// Gradient Variables
+$gradient-board-bg: linear-gradient(180deg, $jeopardy-black 0%, $jeopardy-dark-bg 100%);
+$gradient-header-bg: linear-gradient(135deg, $jeopardy-dark-blue 0%, $jeopardy-blue 50%, $jeopardy-dark-blue 100%);
+$gradient-gold-button: linear-gradient(to bottom, $jeopardy-gold, $jeopardy-gold-dark);
+$gradient-red-button: linear-gradient(to bottom, $jeopardy-red, $jeopardy-red-dark);
+$gradient-gray-button: linear-gradient(to bottom, $jeopardy-gray, $jeopardy-gray-dark);
+$gradient-modal-bg: radial-gradient(circle at center, rgba(0,12,233,0.7) 0%, rgba(0,0,50,1) 100%);
+$gradient-control-panel-bg: linear-gradient(135deg, rgba(0,0,60,0.7) 0%, rgba(0,0,0,0.8) 100%);
+$gradient-progress-bar: linear-gradient(to right, $jeopardy-gold, $jeopardy-red);
+
+// Shadow Variables
+$shadow-header: 0 0 30px rgba(255, 204, 0, 0.4), inset 0 0 20px rgba(0,0,0,0.5);
+$shadow-title: 3px 3px 5px rgba(0,0,0,0.8), 0 0 15px rgba(255,204,0,0.5);
+$shadow-board: 0 0 30px rgba(0, 0, 100, 0.5);
+$shadow-button: 0 0 15px rgba(255,204,0,0.5), inset 0 0 8px rgba(255,255,255,0.3);
+$shadow-button-hover: 0 0 20px rgba(255, 204, 0, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
+$shadow-red-button: 0 0 15px rgba(255,69,0,0.5), inset 0 0 8px rgba(255,255,255,0.3);
+$shadow-red-button-hover: 0 0 20px rgba(255, 69, 0, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.5);
+$shadow-gray-button: 0 0 5px rgba(105,105,105,0.5), inset 0 0 5px rgba(169,169,169,0.3);
+$shadow-card: 0 0 15px rgba(0,0,80,0.7), inset 0 0 10px rgba(0,0,0,0.5);
+$shadow-modal: 0 0 40px rgba(255,204,0,0.5), inset 0 0 30px rgba(0,0,0,0.4);
+$shadow-text: 2px 2px 3px rgba(0,0,0,0.8);
+$shadow-answer: 2px 2px 3px rgba(0,0,0,0.8), 0 0 15px rgba(255,204,0,0.3);
+$shadow-clue-tile: 0 0 15px rgba(255, 255, 255, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.2);
+$shadow-clue-tile-hover: 0 0 20px rgba(255, 255, 255, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.3);
+
+// Font Variables
+$font-title: "'ITC Korinna', 'Times New Roman', serif";
+$font-value: "'Swiss911', 'Impact', 'Arial Narrow', sans-serif";
+$font-body: "Arial, Helvetica, sans-serif";
+
+// Border Variables
+$border-gold: 3px solid $jeopardy-gold;
+$border-gold-thin: 2px solid $jeopardy-gold;
+$border-gold-dark: 2px solid $jeopardy-gold-dark;
+$border-white: 3px solid $jeopardy-white;
+$border-white-thin: 2px solid $jeopardy-white;
+$border-dark-blue: 3px solid $jeopardy-dark-blue;
+$border-red: 2px solid $jeopardy-red-dark;
+$border-gray: 2px solid $jeopardy-gray-dark;
+$border-translucent: 2px solid rgba(255,255,255,0.2);
+
+// Size Variables
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 10px;
+$border-radius-xl: 12px;
+
+// Animation Variables
+$animation-pulse: pulse 2s infinite;
+$animation-light-beam: lightBeam 5s infinite linear;
+
+// Z-index Variables
+$z-index-background: 0;
+$z-index-content: 1;
+$z-index-foreground: 2;
+
+// Spacing Variables
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// Font Size Variables
+$font-size-xs: 0.8rem;
+$font-size-sm: 1rem;
+$font-size-md: 1.2rem;
+$font-size-lg: 1.5rem;
+$font-size-xl: 2rem;
+$font-size-xxl: 2.5rem;
+$font-size-xxxl: 3.5rem;
