@@ -82,8 +82,8 @@ export default function JeopardyPage() {
     }, 50);
 
     // Play the timed sound sequence for steals
-    // adjust to 3000 to handle 2seconds of buzzer
-    playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 3000, SOUNDS.BUZZER, () => {
+    // adjust to 5000 to handle 2seconds of buzzer
+    playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 5000, SOUNDS.BUZZER, () => {
       // Ensure the timer is completed when the sequence completes
       clearInterval(progressInterval);
       setTimerProgress(100);
@@ -202,7 +202,7 @@ export default function JeopardyPage() {
     }, 50);
 
     // Play the timed sound sequence when selecting a question
-    playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 3000, SOUNDS.BUZZER, () => {
+    playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 5000, SOUNDS.BUZZER, () => {
       // Ensure the timer is completed when the sequence completes
       clearInterval(progressInterval);
       setTimerProgress(100);
@@ -220,7 +220,6 @@ export default function JeopardyPage() {
   function handleShowAnswer() {
     // Cancel any active timed sound sequence when answer is revealed
     cancelTimedSoundSequence();
-
     playSound(SOUNDS.REVEAL_ANSWER);
     setState((prev) => ({ ...prev, showAnswer: true }));
   }
