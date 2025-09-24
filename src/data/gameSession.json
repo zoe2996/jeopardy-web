@@ -1,0 +1,61 @@
+{
+  "teams": [
+    {
+      "id": "Reki",
+      "name": "Reki",
+      "score": 0
+    },
+    {
+      "id": "Nardo",
+      "name": "Nardo",
+      "score": 0
+    },
+    {
+      "id": "Romie J",
+      "name": "Romie J",
+      "score": 0
+    },
+    {
+      "id": "Lil' Sunflowah",
+      "name": "Lil' Sunflowah",
+      "score": 0
+    },
+    {
+      "id": "Dar the Bertdey Gurl",
+      "name": "Dar the Bertdey Gurl",
+      "score": 0
+    }
+  ],
+  "revealedClues": {
+    "0-0": false,
+    "0-1": false,
+    "0-2": false,
+    "0-3": false,
+    "0-4": true,
+    "1-0": false,
+    "1-1": false,
+    "1-2": false,
+    "1-3": false,
+    "1-4": false,
+    "2-0": false,
+    "2-1": false,
+    "2-2": false,
+    "2-3": false,
+    "2-4": false,
+    "3-0": false,
+    "3-1": false,
+    "3-2": false,
+    "3-3": false,
+    "3-4": false,
+    "4-0": false,
+    "4-1": false,
+    "4-2": false,
+    "4-3": false,
+    "4-4": false,
+    "5-0": false,
+    "5-1": false,
+    "5-2": false,
+    "5-3": false,
+    "5-4": false
+  }
+}

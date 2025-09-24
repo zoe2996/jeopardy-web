@@ -1,6 +1,8 @@
 "use client";
 
 import { Card, Grid, Stack, Text, Title, Box } from "@mantine/core";
+import { useEffect } from "react";
+import { preloadSounds } from "@/utils/sound";
 import { Category, Clue } from "@/types/game";
 
 type JeopardyBoardProps = {
@@ -97,6 +99,11 @@ function ClueTile({ value, disabled, onClick }: { value: number; disabled: boole
 export function JeopardyBoard({ categories, onSelect, revealedMap }: JeopardyBoardProps) {
   const maxClues = Math.max(...categories.map((c) => c.clues.length));
 
+  // Preload sounds when component mounts
+  useEffect(() => {
+    preloadSounds();
+  }, []);
+
   return (
     <Box 
       style={{ 
@@ -189,7 +196,9 @@ export function JeopardyBoard({ categories, onSelect, revealedMap }: JeopardyBoa
                     <ClueTile
                       value={clue.value}
                       disabled={Boolean(isRevealed)}
-                      onClick={() => onSelect(ci, clueIndex)}
+                      onClick={() => {
+                        onSelect(ci, clueIndex);
+                      }}
                     />
                   ) : (
                     <div style={{ height: "100px" }} />

@@ -10,7 +10,8 @@ import {
   Text,
   Select,
 } from '@mantine/core';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { playSound, preloadSounds, SOUNDS } from '@/utils/sound';
 import { Team } from '@/types/game';
 
 type ControlPanelProps = {
@@ -33,8 +34,13 @@ export function ControlPanel({
   canShowAnswer,
 }: ControlPanelProps) {
   const [deltaRef, setDeltaRef] = useState(200);
-  const [selectedTeam, setSelectedTeam] = useState<string | null>(null);
+  const [selectedTeam, setSelectedTeam] = useState<string | null>(teams[0].id);
   const [pointsAdded, setPointsAdded] = useState(false);
+
+  // Preload sounds when component mounts
+  useEffect(() => {
+    preloadSounds();
+  }, []);
 
   return (
     <Stack gap='xs'>
@@ -222,7 +228,15 @@ export function ControlPanel({
             onClick={() => {
               if (selectedTeam) {
                 onAdjustScore(selectedTeam, deltaRef);
-                // Optional: flash feedback
+                
+                // Play appropriate sound based on points being added or subtracted
+                if (deltaRef >= 0) {
+                  playSound(SOUNDS.POINTS_ADD);
+                } else {
+                  playSound(SOUNDS.POINTS_SUBTRACT);
+                }
+                
+                // Flash feedback
                 setPointsAdded(true);
                 setTimeout(() => setPointsAdded(false), 1200);
               }
