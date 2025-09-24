@@ -1,0 +1,19 @@
+{
+  "teams": [
+    {
+      "id": "Juan",
+      "name": "Juan",
+      "score": 0
+    },
+    {
+      "id": "Jose",
+      "name": "Jose",
+      "score": 0
+    },
+    {
+      "id": "Andres",
+      "name": "Andres",
+      "score": 0
+    }
+  ]
+}
