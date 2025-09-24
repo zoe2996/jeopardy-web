@@ -20,6 +20,7 @@ import {
   Box,
   Paper,
   Button,
+  Flex,
 } from '@mantine/core';
 import JeopardyBoard from './JeopardyBoard';
 import ControlPanel from './ControlPanel';
@@ -33,6 +34,7 @@ export default function JeopardyPage() {
   const [isSoundPlaying, setIsSoundPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [initialTimerCompleted, setInitialTimerCompleted] = useState(false);
+  const [timerProgress, setTimerProgress] = useState(0); // 0 to 100 for progress bar
   // Preload sounds when component mounts
   useEffect(() => {
     preloadSounds();
@@ -51,17 +53,42 @@ export default function JeopardyPage() {
       setIsMuted(newMuteState);
     }
   };
-  
+
   // Function to handle steal button click
   const handleSteal = () => {
     // Only proceed if the initial timer has completed
     if (!initialTimerCompleted) return;
-    
+
     // Cancel any existing sequence first (this effectively resets it)
     cancelTimedSoundSequence();
-    
+
+    // Reset timer progress and start a new timer
+    setTimerProgress(0);
+    setInitialTimerCompleted(false);
+
+    const startTime = Date.now();
+    const timerDuration = 5000; // 5 seconds
+
+    // Update the timer progress every 50ms
+    const progressInterval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min((elapsed / timerDuration) * 100, 100);
+      setTimerProgress(progress);
+
+      if (progress >= 100) {
+        clearInterval(progressInterval);
+        setInitialTimerCompleted(true);
+      }
+    }, 50);
+
     // Play the timed sound sequence for steals
-    playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 5000, SOUNDS.BUZZER);
+    // adjust to 3000 to handle 2seconds of buzzer
+    playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 3000, SOUNDS.BUZZER, () => {
+      // Ensure the timer is completed when the sequence completes
+      clearInterval(progressInterval);
+      setTimerProgress(100);
+      setInitialTimerCompleted(true);
+    });
   };
 
   const initialData = dataJson as unknown as GameData;
@@ -156,18 +183,32 @@ export default function JeopardyPage() {
   function handleSelect(categoryIndex: number, clueIndex: number) {
     // Reset the initial timer completed state when selecting a new question
     setInitialTimerCompleted(false);
-    
-    // Play the timed sound sequence when selecting a question
-    playTimedSoundSequence(
-      SOUNDS.QUESTION_SELECT, 
-      5000, 
-      SOUNDS.BUZZER, 
-      () => {
-        // Set the initial timer completed state when the sequence completes
+    setTimerProgress(0);
+
+    // Start the timer progress animation
+    const startTime = Date.now();
+    const timerDuration = 5000; // 5 seconds
+
+    // Update the timer progress every 50ms
+    const progressInterval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min((elapsed / timerDuration) * 100, 100);
+      setTimerProgress(progress);
+
+      if (progress >= 100) {
+        clearInterval(progressInterval);
         setInitialTimerCompleted(true);
       }
-    );
-    
+    }, 50);
+
+    // Play the timed sound sequence when selecting a question
+    playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 3000, SOUNDS.BUZZER, () => {
+      // Ensure the timer is completed when the sequence completes
+      clearInterval(progressInterval);
+      setTimerProgress(100);
+      setInitialTimerCompleted(true);
+    });
+
     setState((prev) => ({
       ...prev,
       selected: { categoryIndex, clueIndex },
@@ -179,7 +220,7 @@ export default function JeopardyPage() {
   function handleShowAnswer() {
     // Cancel any active timed sound sequence when answer is revealed
     cancelTimedSoundSequence();
-    
+
     playSound(SOUNDS.REVEAL_ANSWER);
     setState((prev) => ({ ...prev, showAnswer: true }));
   }
@@ -187,6 +228,8 @@ export default function JeopardyPage() {
   function handleCloseClue() {
     // Cancel any active timed sound sequence when modal is closed
     cancelTimedSoundSequence();
+    // Reset timer progress
+    setTimerProgress(0);
     setState((prev) => {
       if (!prev.selected) return prev;
       const { categoryIndex, clueIndex } = prev.selected;
@@ -415,11 +458,11 @@ export default function JeopardyPage() {
               transition: 'all 0.2s ease',
             }}
           >
-            {!isSoundPlaying 
-              ? '🔇 Play Game Music' 
-              : isMuted 
-                ? '🔇 Sound Off' 
-                : '🔊 Sound On'}
+            {!isSoundPlaying
+              ? '🔇 Play Game Music'
+              : isMuted
+              ? '🔇 Sound Off'
+              : '🔊 Sound On'}
           </Button>
 
           <Grid gutter='md' style={{ flex: 1, minHeight: 0 }}>
@@ -591,63 +634,97 @@ export default function JeopardyPage() {
                 )}
 
                 {!state.showAnswer && (
-                  <Box
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'center',
-                      gap: '20px',
-                      marginTop: '20px',
-                      width: '100%',
-                    }}
-                  >
-                    <Button
-                      onClick={handleShowAnswer}
-                      size='lg'
+                  <Flex direction='column' gap='md'>
+                    {/* Timer progress bar */}
+                    {!initialTimerCompleted && (
+                      <Box
+                        style={{
+                          width: '100%',
+                          height: '8px',
+                          background: 'rgba(105,105,105,0.3)',
+                          borderRadius: '4px',
+                          marginBottom: '15px',
+                          position: 'relative',
+                          overflow: 'hidden',
+                        }}
+                      >
+                        <Box
+                          style={{
+                            position: 'absolute',
+                            left: 0,
+                            top: 0,
+                            height: '100%',
+                            width: `${timerProgress}%`,
+                            background:
+                              'linear-gradient(to right, #FFCC00, #FF4500)',
+                            borderRadius: '4px',
+                            transition: 'width 0.05s linear',
+                          }}
+                        />
+                      </Box>
+                    )}
+                    <Box
                       style={{
-                        background:
-                          'linear-gradient(to bottom, #FFCC00, #E6B800)',
-                        color: '#000080',
-                        fontWeight: 'bold',
-                        fontSize: '1.2rem',
-                        padding: '12px 24px',
-                        boxShadow:
-                          '0 0 15px rgba(255,204,0,0.5), inset 0 0 8px rgba(255,255,255,0.3)',
-                        border: '2px solid #E6B800',
-                        transition: 'all 0.2s ease',
+                        display: 'flex',
+                        justifyContent: 'center',
+                        gap: '20px',
+                        marginTop: '20px',
+                        width: '100%',
                       }}
-                      className='reveal-button'
                     >
-                      Reveal Answer
-                    </Button>
-                    
-                    {/* Steal button - disabled until initial timer completes */}
-                    <Button
-                      onClick={handleSteal}
-                      size='lg'
-                      disabled={!initialTimerCompleted}
-                      style={{
-                        background: initialTimerCompleted 
-                          ? 'linear-gradient(to bottom, #FF4500, #B22222)'
-                          : 'linear-gradient(to bottom, #A9A9A9, #696969)',
-                        color: 'white',
-                        fontWeight: 'bold',
-                        fontSize: '1.2rem',
-                        padding: '12px 24px',
-                        boxShadow: initialTimerCompleted
-                          ? '0 0 15px rgba(255,69,0,0.5), inset 0 0 8px rgba(255,255,255,0.3)'
-                          : '0 0 5px rgba(105,105,105,0.5), inset 0 0 5px rgba(169,169,169,0.3)',
-                        border: initialTimerCompleted 
-                          ? '2px solid #B22222'
-                          : '2px solid #696969',
-                        transition: 'all 0.3s ease',
-                        opacity: initialTimerCompleted ? 1 : 0.7,
-                      }}
-                      className='steal-button'
-                      title={initialTimerCompleted ? 'Restart the timer for a steal attempt' : 'Wait for the initial timer to complete'}
-                    >
-                      Steal (5s Timer)
-                    </Button>
-                  </Box>
+                      <Button
+                        onClick={handleShowAnswer}
+                        size='lg'
+                        style={{
+                          background:
+                            'linear-gradient(to bottom, #FFCC00, #E6B800)',
+                          color: '#000080',
+                          fontWeight: 'bold',
+                          fontSize: '1.2rem',
+                          padding: '12px 24px',
+                          boxShadow:
+                            '0 0 15px rgba(255,204,0,0.5), inset 0 0 8px rgba(255,255,255,0.3)',
+                          border: '2px solid #E6B800',
+                          transition: 'all 0.2s ease',
+                        }}
+                        className='reveal-button'
+                      >
+                        Reveal Answer
+                      </Button>
+
+                      {/* Steal button - disabled until initial timer completes */}
+                      <Button
+                        onClick={handleSteal}
+                        size='lg'
+                        disabled={!initialTimerCompleted}
+                        style={{
+                          background: initialTimerCompleted
+                            ? 'linear-gradient(to bottom, #FF4500, #B22222)'
+                            : 'linear-gradient(to bottom, #A9A9A9, #696969)',
+                          color: 'white',
+                          fontWeight: 'bold',
+                          fontSize: '1.2rem',
+                          padding: '12px 24px',
+                          boxShadow: initialTimerCompleted
+                            ? '0 0 15px rgba(255,69,0,0.5), inset 0 0 8px rgba(255,255,255,0.3)'
+                            : '0 0 5px rgba(105,105,105,0.5), inset 0 0 5px rgba(169,169,169,0.3)',
+                          border: initialTimerCompleted
+                            ? '2px solid #B22222'
+                            : '2px solid #696969',
+                          transition: 'all 0.3s ease',
+                          opacity: initialTimerCompleted ? 1 : 0.7,
+                        }}
+                        className='steal-button'
+                        title={
+                          initialTimerCompleted
+                            ? 'Restart the timer for a steal attempt'
+                            : 'Wait for the initial timer to complete'
+                        }
+                      >
+                        Steal (5s Timer)
+                      </Button>
+                    </Box>
+                  </Flex>
                 )}
 
                 {state.showAnswer && (
@@ -697,17 +774,17 @@ export default function JeopardyPage() {
               box-shadow: 0 0 20px rgba(255, 204, 0, 0.7),
                 inset 0 0 10px rgba(255, 255, 255, 0.5);
             }
-            
+
             .steal-button:not([disabled]):hover {
               transform: scale(1.05);
               box-shadow: 0 0 20px rgba(255, 69, 0, 0.7),
                 inset 0 0 10px rgba(255, 255, 255, 0.5);
             }
-            
+
             .steal-button[disabled] {
               cursor: not-allowed;
             }
-            
+
             .steal-button[disabled]:hover {
               /* No transform effect when disabled */
               transform: none;
@@ -725,19 +802,19 @@ export default function JeopardyPage() {
                 transform: translateX(-50%) rotate(45deg) translateY(100%);
               }
             }
-            
+
             @keyframes pulse {
               0% {
                 opacity: 0.7;
-                box-shadow: 0 0 5px rgba(105,105,105,0.5);
+                box-shadow: 0 0 5px rgba(105, 105, 105, 0.5);
               }
               50% {
                 opacity: 0.8;
-                box-shadow: 0 0 8px rgba(105,105,105,0.7);
+                box-shadow: 0 0 8px rgba(105, 105, 105, 0.7);
               }
               100% {
                 opacity: 0.7;
-                box-shadow: 0 0 5px rgba(105,105,105,0.5);
+                box-shadow: 0 0 5px rgba(105, 105, 105, 0.5);
               }
             }
           `}</style>
