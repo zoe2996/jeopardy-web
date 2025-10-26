@@ -1,0 +1,57 @@
+{
+  "round": "Jeopardy",
+  "categories": [
+    {
+      "title": "Drawn Motion Capture",
+      "clues": [
+        { "value": 200, "question": "In *The Lion King*, this character becomes Simba’s carefree friend along with Timon.", "answer": "Who is Pumbaa?" },
+        { "value": 400, "question": "This Pixar film follows a rat named Remy who dreams of becoming a chef in Paris.", "answer": "What is *Ratatouille*?" },
+        { "value": 600, "question": "In *Frozen*, this song became a global hit, sung by Idina Menzel as Queen Elsa.", "answer": "What is 'Let It Go'?" },
+        { "value": 800, "question": "In *Kung Fu Panda*, this red panda is Po’s kung fu teacher and mentor.", "answer": "Who is Master Shifu?" },
+        { "value": 1000, "question": "This Studio Ghibli masterpiece directed by Hayao Miyazaki follows a young girl trapped in a mysterious bathhouse run by spirits.", "answer": "What is *Spirited Away*?" }
+      ]
+    },
+    {
+      "title": "Creepy Flix",
+      "clues": [
+        { "value": 200, "question": "This horror movie features a killer in a white mask stalking babysitters on Halloween night.", "answer": "What is *Halloween*?" },
+        { "value": 400, "question": "This 2017 film features Pennywise, a terrifying clown who preys on children in Derry, Maine.", "answer": "What is *It*?" },
+        { "value": 600, "question": "In this 1984 film, Freddy Krueger attacks teenagers in their dreams.", "answer": "What is *A Nightmare on Elm Street*?" },
+        { "value": 800, "question": "This horror movie by Jordan Peele shows a Black man uncovering disturbing secrets when he visits his girlfriend’s family estate.", "answer": "What is *Get Out*?" },
+        { "value": 1000, "question": "This 1973 classic tells the story of a young girl possessed by a demon and the priests who try to save her.", "answer": "What is *The Exorcist*?" }
+      ]
+    },
+    {
+      "title": "Heroes in Pages",
+      "clues": [
+        { "value": 200, "question": "This Marvel hero is also known as the 'Friendly Neighborhood' web-slinger.", "answer": "Who is Spider-Man?" },
+        { "value": 400, "question": "This billionaire vigilante protects Gotham City as the Dark Knight.", "answer": "Who is Batman?" },
+        { "value": 600, "question": "This Marvel team includes characters like Star-Lord, Gamora, and Rocket Raccoon.", "answer": "Who are the Guardians of the Galaxy?" },
+        { "value": 800, "question": "This DC superhero is known as the 'Fastest Man Alive.'", "answer": "Who is The Flash?" },
+        { "value": 1000, "question": "This Marvel villain sought the six Infinity Stones to wipe out half the universe.", "answer": "Who is Thanos?" }
+      ]
+    },
+    {
+      "title": "Reel na Reel",
+      "clues": [
+        { "value": 200, "question": "This 2015 romantic film starred John Lloyd Cruz and Bea Alonzo in their hit movie together.", "answer": "What is *One More Chance*?" },
+        { "value": 400, "question": "This 2004 horror film starred Kris Aquino and was about a cursed bagua mirror.", "answer": "What is *Feng Shui*?" },
+        { "value": 600, "question": "This 2004 romantic drama featured Claudine Barretto and Piolo Pascual, with the theme song 'Closer You and I.'", "answer": "What is *Milan*?" },
+        { "value": 800, "question": "This 1997 action-drama starred Fernando Poe Jr. as a jeepney driver turned hero, later adapted into a hit TV teleserye.", "answer": "What is *Ang Probinsyano*?" },
+        { "value": 1000, "question": "This 1996 cult classic by Joey Gosiengfiao is known for the line 'You're nothing but a second-rate, trying hard copycat!'", "answer": "What is *Bituing Walang Ningning*?" }
+      ]
+    },
+    {
+      "title": "Balik-Tanaw",
+      "clues": [
+        { "value": 200, "question": "He is known as the national hero of the Philippines.", "answer": "Who is José Rizal?" },
+        { "value": 400, "question": "This secret revolutionary society was founded by Andrés Bonifacio in 1892.", "answer": "What is the Katipunan?" },
+        { "value": 600, "question": "He was the first Filipino president to declare Martial Law in 1972.", "answer": "Who is Ferdinand Marcos?" },
+        { "value": 800, "question": "This 1986 peaceful uprising restored democracy in the Philippines.", "answer": "What is the EDSA People Power Revolution?" },
+        { "value": 1000, "question": "This epic pre-colonial poem tells the story of Lam-ang, a hero of the Ilocano people.", "answer": "What is Biag ni Lam-ang?" }
+      ]
+    }
+    
+
+  ]
+}

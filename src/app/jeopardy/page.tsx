@@ -86,7 +86,7 @@ export default function JeopardyPage() {
     setInitialTimerCompleted(false);
 
     const startTime = Date.now();
-    const timerDuration = 5000; // 5 seconds
+    const timerDuration = 8000; // 8 seconds
 
     // Update the timer progress every 50ms
     progressIntervalRef.current = window.setInterval(() => {
@@ -105,7 +105,7 @@ export default function JeopardyPage() {
 
     // Play the timed sound sequence for steals
     // adjust to 5000 to handle 2seconds of buzzer
-    playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 5000, SOUNDS.BUZZER, () => {
+    playTimedSoundSequence(SOUNDS.QUESTION_SELECT, 8000, SOUNDS.BUZZER, () => {
       // Ensure the timer is completed when the sequence completes
       if (progressIntervalRef.current !== null) {
         clearInterval(progressIntervalRef.current);
@@ -232,7 +232,7 @@ export default function JeopardyPage() {
 
     // Start the timer progress animation
     const startTime = Date.now();
-    const timerDuration = 5000; // 5 seconds
+    const timerDuration = 8000; // 8 seconds
 
     // Update the timer progress every 50ms
     progressIntervalRef.current = window.setInterval(() => {
